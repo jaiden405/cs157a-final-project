@@ -1,0 +1,31 @@
+# Java compiled output
+bin/
+target/
+build/
+
+# Eclipse workspace metadata
+.metadata/
+
+# Eclipse project settings
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Credentials
+secrets.properties
+credentials.properties
