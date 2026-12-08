@@ -1,10 +1,10 @@
 # Student Management System
-Project Overview
+Project Overview:
 The Student Management System is a Java desktop application designed to manage student information, academic departments, instructors, courses, enrollments, and grades through a relational database.
 The application uses Java Swing to provide a graphical user interface and JDBC (Java Database Connectivity) to communicate with a MySQL database. It follows a three-tier architecture consisting of a presentation layer, application layer, and data layer.
 The system allows administrators and instructors to manage student records, maintain course information, enroll students in courses, and track academic performance.
 
-Technology Stack
+Technology Stack:
 The project uses the following technologies and tools:
 Java : Main application programming language 
 Java Swing : Graphical user interface 
@@ -14,7 +14,7 @@ MySQL Connector/J : JDBC driver for MySQL
 Eclipse IDE : Java development environment 
 MySQL Workbench : Database administration and SQL execution 
 
-Package Descriptions
+Package Descriptions:
 - config: Contains the database connection configuration used by the application.
 - model: Contains Java classes representing the database entities.
 - dao: Contains Data Access Object classes that execute SQL statements through JDBC.
@@ -23,7 +23,7 @@ Package Descriptions
 - lib: Contains the MySQL JDBC driver.
 - sql: Contains the database schema and sample-data scripts.
 
-4. Dependencies and Required Software
+Dependencies and Required Software:
 The following software must be installed before running the application:
 ### Java Development Kit (JDK)
 A compatible JDK is required to compile and execute the Java application. The JDK configured for the Eclipse project should be used.
@@ -47,7 +47,7 @@ In Eclipse, add the JAR to the project build path:
 5. Select the Connector/J JAR inside the lib folder.
 6. Click Apply and Close**.
 
-Database Setup
+Database Setup:
 The application uses a MySQL database named `StudentManagement`.
 The database contains six tables:
 
@@ -58,7 +58,7 @@ Courses - Stores course information, assigned instructors, departments, capacity
 Enrollments -  Connects students to courses and records the academic term and enrollment date. 
 Grades  - Stores percentage-based grades associated with student enrollments. 
 
-Step 1: Start MySQL Server
+Step 1: Start MySQL Server - 
 Ensure that the local MySQL Server service is running.
 The application uses the following default database connection settings:
 Host - localhost 
@@ -67,7 +67,8 @@ Database - StudentManagement
 Username - root 
 Password - Configured locally through an environment variable 
 These settings can be modified in `DatabaseConnection.java` if the MySQL installation uses a different username, port, or database name.
-Step 2: Create the Database Schema
+
+Step 2: Create the Database Schema - 
 The `sql/schema.sql` file contains the SQL statements required to create the StudentManagement database and its six tables.
 Using MySQL Workbench:
 1. Open MySQL Workbench.
@@ -80,17 +81,14 @@ Using MySQL Workbench:
 This creates the database, tables, primary keys, foreign keys, and database constraints.
 Note: The provided schema script is intended for initial setup or resetting the development database. It drops and recreates the project tables, so executing it again can erase existing records.
 
-Step 3: Insert Sample Data
+Step 3: Insert Sample Data - 
 After executing `schema.sql`, execute `seed.sql`.
 The `seed.sql` file inserts sample records into all six tables.
 
 Execute `seed.sql` only once after creating the schema. Running it repeatedly without resetting the database may cause duplicate-key errors.
-### Alternative: Execute SQL Scripts Through Terminal
 
-### Configure DB_PASSWORD in Eclipse
-
+Configure DB_PASSWORD in Eclipse
 The MySQL password must be configured locally in Eclipse.
-
 1. Open Eclipse.
 2. Select Run → Run Configurations.
 3. Select the Java Application configuration for `Main`.
@@ -99,10 +97,9 @@ The MySQL password must be configured locally in Eclipse.
 6. Set the name to `DB_PASSWORD`.
 7. Enter the actual MySQL password as the value.
 8. Click Apply, then Run.
-
 This allows the application to retrieve the password through `System.getenv("DB_PASSWORD")`.
 
-Running the Application
+Running the Application: 
 After the database has been created, populated, and configured, the application can be launched through Eclipse.
 1. Open Eclipse.
 2. Import or open the `StudentManagementSystem` project.
@@ -115,8 +112,7 @@ After the database has been created, populated, and configured, the application 
 
 The Student Management System graphical interface should open.
 
-
-Additional Notes
+Additional Notes: 
 The project is designed as a local Java desktop application. MySQL Server must remain available while the application is running.
 The SQL scripts are included separately so that the database can be recreated and populated without requiring the Java application to generate its own tables.
 
